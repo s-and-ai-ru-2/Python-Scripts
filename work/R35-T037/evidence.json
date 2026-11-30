@@ -1,0 +1,62 @@
+{
+  "command": "/Users/saksham/Desktop/snaitask/Python-Scripts/.venv/bin/python3 -B -I -m unittest discover -v -s /Users/saksham/Python-Scripts-T037/Convert Temperature -p test_from_cel.py",
+  "exit_code": 0,
+  "tests_run": 7,
+  "tool_versions": {
+    "python": "3.9.6",
+    "platform": "macOS-27.2-arm64-arm-64bit"
+  },
+  "precondition_source_lines": {
+    "temperature is parsed as float (precondition for every case)": "Convert Temperature.py:28",
+    "choice is read as raw text": "Convert Temperature.py:29",
+    "branch: only 'a' selects Fahrenheit": "Convert Temperature.py:31",
+    "Fahrenheit formula": "Convert Temperature.py:32",
+    "Kelvin formula": "Convert Temperature.py:36"
+  },
+  "expected_vs_actual": [
+    {
+      "case": "smallest valid input -> Fahrenheit",
+      "typed_inputs": [
+        "-273.15",
+        "a"
+      ],
+      "expected": -459.67,
+      "expected_unit": "°F",
+      "actual_printed": "The temperature is: -459.66999999999996 °F",
+      "match": true
+    },
+    {
+      "case": "smallest valid input -> Kelvin",
+      "typed_inputs": [
+        "-273.15",
+        "b"
+      ],
+      "expected": 0.0,
+      "expected_unit": "K",
+      "actual_printed": "The temperature is: 0.0 K",
+      "match": true
+    },
+    {
+      "case": "ordinary input -> Fahrenheit",
+      "typed_inputs": [
+        "25",
+        "a"
+      ],
+      "expected": 77.0,
+      "expected_unit": "°F",
+      "actual_printed": "The temperature is: 77.0 °F",
+      "match": true
+    },
+    {
+      "case": "ordinary input -> Kelvin",
+      "typed_inputs": [
+        "25",
+        "b"
+      ],
+      "expected": 298.15,
+      "expected_unit": "K",
+      "actual_printed": "The temperature is: 298.15 K",
+      "match": true
+    }
+  ]
+}
