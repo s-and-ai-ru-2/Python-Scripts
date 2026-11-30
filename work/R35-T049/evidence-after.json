@@ -1,0 +1,252 @@
+{
+  "task": "R35-T049",
+  "stage": "after",
+  "command": "python3 -m unittest -v mouse_mover_test",
+  "cwd": "Mouse Mover",
+  "test_count": 4,
+  "python_version": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "preconditions": {
+    "win32_imports": "Mouse Mover/MouseMover.py:1 (import win32api, win32con, time, random)",
+    "click_signature": "Mouse Mover/MouseMover.py:2 (def click(x,y))",
+    "set_cursor_pos": "Mouse Mover/MouseMover.py:3 (win32api.SetCursorPos((x,y)))",
+    "mouse_left_down": "Mouse Mover/MouseMover.py:4 (win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN,x,y,0,0))",
+    "mouse_left_up": "Mouse Mover/MouseMover.py:5 (win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP,x,y,0,0))",
+    "top_level_loop": "Mouse Mover/MouseMover.py:7-9 (while True: click(...); time.sleep(15))"
+  },
+  "fixtures": [
+    {
+      "name": "smallest_valid_origin",
+      "input": {
+        "x": 0,
+        "y": 0
+      },
+      "expected": {
+        "return": null,
+        "calls": [
+          [
+            "SetCursorPos",
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            "mouse_event",
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "mouse_event",
+            4,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "actual": {
+        "return": null,
+        "calls": [
+          [
+            "SetCursorPos",
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            "mouse_event",
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "mouse_event",
+            4,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "ordinary_coordinates",
+      "input": {
+        "x": 320,
+        "y": 480
+      },
+      "expected": {
+        "return": null,
+        "calls": [
+          [
+            "SetCursorPos",
+            [
+              320,
+              480
+            ]
+          ],
+          [
+            "mouse_event",
+            2,
+            320,
+            480,
+            0,
+            0
+          ],
+          [
+            "mouse_event",
+            4,
+            320,
+            480,
+            0,
+            0
+          ]
+        ]
+      },
+      "actual": {
+        "return": null,
+        "calls": [
+          [
+            "SetCursorPos",
+            [
+              320,
+              480
+            ]
+          ],
+          [
+            "mouse_event",
+            2,
+            320,
+            480,
+            0,
+            0
+          ],
+          [
+            "mouse_event",
+            4,
+            320,
+            480,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "experiment": {
+    "seed": 2601010262,
+    "single_click_by_coordinate_bound_M": [
+      {
+        "coordinate_bound_M": 10,
+        "repetitions": 5,
+        "win32_calls_per_run": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "median_ns": 209,
+        "range_ns": [
+          125,
+          667
+        ]
+      },
+      {
+        "coordinate_bound_M": 1000,
+        "repetitions": 5,
+        "win32_calls_per_run": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "median_ns": 208,
+        "range_ns": [
+          208,
+          250
+        ]
+      },
+      {
+        "coordinate_bound_M": 100000,
+        "repetitions": 5,
+        "win32_calls_per_run": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "median_ns": 167,
+        "range_ns": [
+          166,
+          208
+        ]
+      }
+    ],
+    "batch_by_call_count_n": [
+      {
+        "num_clicks_n": 10,
+        "repetitions": 5,
+        "win32_calls_per_run": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "expected_win32_calls": 30,
+        "median_ns": 1375,
+        "range_ns": [
+          1333,
+          2750
+        ]
+      },
+      {
+        "num_clicks_n": 100,
+        "repetitions": 5,
+        "win32_calls_per_run": [
+          300,
+          300,
+          300,
+          300,
+          300
+        ],
+        "expected_win32_calls": 300,
+        "median_ns": 11542,
+        "range_ns": [
+          11459,
+          147000
+        ]
+      },
+      {
+        "num_clicks_n": 1000,
+        "repetitions": 5,
+        "win32_calls_per_run": [
+          3000,
+          3000,
+          3000,
+          3000,
+          3000
+        ],
+        "expected_win32_calls": 3000,
+        "median_ns": 106625,
+        "range_ns": [
+          104666,
+          149250
+        ]
+      }
+    ]
+  },
+  "complexity_statement": "Worst-case work per click(x, y) call is O(1) in coordinate magnitude M (always 3 mocked Win32 API calls: 1 SetCursorPos + 2 mouse_event), and O(n) across n sequential click invocations (observed exactly 3*n calls for n in {10, 100, 1000})."
+}

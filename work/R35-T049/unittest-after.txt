@@ -1,0 +1,13 @@
+test_operation_count_invariant_across_coordinate_scales (mouse_mover_test.TestMouseMoverClick.test_operation_count_invariant_across_coordinate_scales)
+click(x, y) performs exactly 3 Win32 calls regardless of coordinate magnitude. ... ok
+test_ordinary_input_coordinates (mouse_mover_test.TestMouseMoverClick.test_ordinary_input_coordinates)
+Ordinary input (320, 480) emits 3 ordered Win32 calls with exact coordinates. ... ok
+test_smallest_valid_input_origin (mouse_mover_test.TestMouseMoverClick.test_smallest_valid_input_origin)
+Smallest valid input (0, 0) emits cursor move, left-down, left-up and returns None. ... ok
+test_top_level_loop_executes_click_before_sleep (mouse_mover_test.TestMouseMoverClick.test_top_level_loop_executes_click_before_sleep)
+Module top-level loop calls click(12, 34) with 3 Win32 calls before sleep(15). ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
