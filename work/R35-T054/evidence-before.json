@@ -1,0 +1,136 @@
+{
+  "task": "R35-T054",
+  "stage": "before",
+  "command": "python3 -m unittest -v Otpverification_test",
+  "cwd": "OTP  Verify",
+  "test_count": 5,
+  "exit_code": 0,
+  "python_version": "3.9.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "preconditions": {
+    "imports": "OTP  Verify/Otpverification.py:2-4 (import math, random, smtplib)",
+    "digits_alphabet": "OTP  Verify/Otpverification.py:6 (digits='0123456789')",
+    "otp_loop": "OTP  Verify/Otpverification.py:7-9 (OTP=''; for i in range(6): OTP+=digits[math.floor(random.random()*10)])",
+    "message_format": "OTP  Verify/Otpverification.py:10-11 (otp = OTP + ' is your OTP'; msg = otp)",
+    "smtp_lifecycle": "OTP  Verify/Otpverification.py:12-16 (SMTP('smtp.gmail.com', 587), starttls, login, sendmail)",
+    "verify_branch": "OTP  Verify/Otpverification.py:17-21 (if a == OTP: print('Verified') else: print('Please Check your OTP again'))"
+  },
+  "cases": [
+    {
+      "name": "smallest_valid_zeros",
+      "input": {
+        "rand_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "email": "a@b.c",
+        "candidate": "000000"
+      },
+      "expected": {
+        "otp": "000000",
+        "msg": "000000 is your OTP",
+        "stdout": "Verified\n"
+      },
+      "actual": {
+        "otp": "000000",
+        "msg": "000000 is your OTP",
+        "stdout": "Verified\n"
+      },
+      "matched": true
+    },
+    {
+      "name": "smallest_failing_example",
+      "input": {
+        "rand_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "email": "a@b.c",
+        "candidate": ""
+      },
+      "expected": {
+        "otp": "000000",
+        "msg": "000000 is your OTP",
+        "stdout": "Please Check your OTP again\n"
+      },
+      "actual": {
+        "otp": "000000",
+        "msg": "000000 is your OTP",
+        "stdout": "Please Check your OTP again\n"
+      },
+      "matched": true
+    },
+    {
+      "name": "ordinary_seeded_match",
+      "input": {
+        "rand_values": [
+          0.12,
+          0.34,
+          0.56,
+          0.78,
+          0.9,
+          0.25
+        ],
+        "email": "garvit@example.com",
+        "candidate": "135792"
+      },
+      "expected": {
+        "otp": "135792",
+        "msg": "135792 is your OTP",
+        "stdout": "Verified\n"
+      },
+      "actual": {
+        "otp": "135792",
+        "msg": "135792 is your OTP",
+        "stdout": "Verified\n"
+      },
+      "matched": true
+    },
+    {
+      "name": "upper_domain_nines",
+      "input": {
+        "rand_values": [
+          0.999999,
+          0.999999,
+          0.999999,
+          0.999999,
+          0.999999,
+          0.999999
+        ],
+        "email": "edge@example.com",
+        "candidate": "999999"
+      },
+      "expected": {
+        "otp": "999999",
+        "msg": "999999 is your OTP",
+        "stdout": "Verified\n"
+      },
+      "actual": {
+        "otp": "999999",
+        "msg": "999999 is your OTP",
+        "stdout": "Verified\n"
+      },
+      "matched": true
+    }
+  ],
+  "property_sweep": {
+    "seed": 2601010134,
+    "trial_count": 120,
+    "first_5_otps": [
+      "212551",
+      "528505",
+      "500364",
+      "509030",
+      "825114"
+    ]
+  },
+  "broken_invariant_checks": null
+}

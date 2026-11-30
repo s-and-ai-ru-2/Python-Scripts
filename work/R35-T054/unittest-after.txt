@@ -1,0 +1,15 @@
+test_fresh_equivalent_inputs_determinism (Otpverification_test.TestOtpVerificationInvariants)
+Running identical seeded inputs in two fresh executions gives identical results. ... ok
+test_ordinary_seeded_input_and_mismatch (Otpverification_test.TestOtpVerificationInvariants)
+Ordinary input [0.12, 0.34, 0.56, 0.78, 0.90, 0.25] -> '135792'. ... ok
+test_property_120_seeded_cases_invariant (Otpverification_test.TestOtpVerificationInvariants)
+Across 120 deterministic seeded cases in [0.0, 1.0), OTP & verification invariants hold. ... ok
+test_smallest_valid_input_all_zeros_and_smallest_failing_example (Otpverification_test.TestOtpVerificationInvariants)
+Smallest valid input (r=0.0*6, email='a@b.c') -> OTP='000000'; '' fails verification. ... ok
+test_upper_domain_boundary_nines (Otpverification_test.TestOtpVerificationInvariants)
+Upper valid float domain just below 1.0 (0.999999) produces '999999'. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.059s
+
+OK

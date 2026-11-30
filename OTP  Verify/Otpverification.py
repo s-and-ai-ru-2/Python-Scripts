@@ -1,3 +1,18 @@
+"""Email OTP generation and verification script.
+
+Verified invariants:
+- OTP format: generating 6 characters from decimal digits 0-9 using
+  ``math.floor(random.random() * 10)`` for ``random.random()`` in ``[0.0, 1.0)``
+  always yields a 6-character ASCII digit string ``OTP`` (length 6, every char
+  in ``0..9``).
+- Message shape: ``msg`` is always ``f"{OTP} is your OTP"`` (length 18) and is
+  sent to the entered email over TLS SMTP without mutating ``digits`` or the
+  entered email string.
+- Verification soundness: candidate input ``a`` prints ``"Verified"`` if and
+  only if ``a == OTP``; any mismatch (smallest failing example: ``""`` against
+  ``"000000"``) prints ``"Please Check your OTP again"``.
+"""
+
 import os
 import math
 import random
