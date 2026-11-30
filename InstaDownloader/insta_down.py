@@ -17,14 +17,15 @@ def connection(url='http://www.google.com/', timeout=5):
     try:
         req = requests.get(url, timeout=timeout)
         req.raise_for_status()
-        print("You're connected to internet\n")
-        return True
     except requests.HTTPError as e:
         print("Checking internet connection failed, status code {0}.".format(
         e.response.status_code))
+        return False
     except requests.ConnectionError:
         print("No internet connection available.")
-    return False
+        return False
+    print("You're connected to internet\n")
+    return True
 
 def download_insta_post(loader, target_username, post_code):
     profile = instaloader.Profile.from_username(loader.context, target_username)
