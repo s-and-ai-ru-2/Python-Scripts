@@ -1,0 +1,10 @@
+test_ordinary_input_connection_error (insta_down_test.ConnectionTests) ... ok
+test_ordinary_input_http_error_reports_status_code (insta_down_test.ConnectionTests) ... ok
+test_ordinary_input_success (insta_down_test.ConnectionTests) ... ok
+test_other_request_errors_still_propagate (insta_down_test.ConnectionTests) ... ok
+test_smallest_input_defaults_and_success (insta_down_test.ConnectionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK

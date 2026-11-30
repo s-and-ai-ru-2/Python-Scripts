@@ -1,0 +1,216 @@
+{
+  "label": "before",
+  "command": "python3 work/R35-T036/check.py before",
+  "native_command": "python3 -m unittest discover -s InstaDownloader -p \"*_test.py\" -v",
+  "tests_run": 5,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "python": "3.9.6",
+  "requests": "2.32.5",
+  "unittest": "stdlib",
+  "insta_down_sha256": "f7bcf28d8260993fde91895faa3714ebdc6c513eeafb243df2be2482fa78d770",
+  "records": [
+    {
+      "test": "insta_down_test.ConnectionTests.test_ordinary_input_connection_error",
+      "precondition": "InstaDownloader/insta_down.py:25",
+      "source": "except requests.ConnectionError",
+      "why": "ConnectionError from requests.get is caught and reported"
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_ordinary_input_connection_error",
+      "what": "return value",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_ordinary_input_connection_error",
+      "what": "stdout",
+      "expected": "No internet connection available.\n",
+      "actual": "No internet connection available.\n"
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_ordinary_input_connection_error",
+      "what": "requests.get calls",
+      "expected": [
+        [
+          "",
+          [
+            "https://example.com/"
+          ],
+          {
+            "timeout": 2
+          }
+        ]
+      ],
+      "actual": [
+        [
+          [
+            "https://example.com/"
+          ],
+          {
+            "timeout": 2
+          }
+        ]
+      ]
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_ordinary_input_http_error_reports_status_code",
+      "precondition": "InstaDownloader/insta_down.py:22",
+      "source": "except requests.HTTPError",
+      "why": "raise_for_status HTTPError is caught and reported"
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_ordinary_input_http_error_reports_status_code",
+      "what": "return value",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_ordinary_input_http_error_reports_status_code",
+      "what": "stdout",
+      "expected": "Checking internet connection failed, status code 503.\n",
+      "actual": "Checking internet connection failed, status code 503.\n"
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_ordinary_input_success",
+      "precondition": "InstaDownloader/insta_down.py:18",
+      "source": "requests.get(url, timeout=timeout)",
+      "why": "explicit url/timeout are passed straight through"
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_ordinary_input_success",
+      "precondition": "InstaDownloader/insta_down.py:19",
+      "source": "raise_for_status()",
+      "why": "success path: status check raises nothing"
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_ordinary_input_success",
+      "what": "return value",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_ordinary_input_success",
+      "what": "stdout",
+      "expected": "You're connected to internet\n\n",
+      "actual": "You're connected to internet\n\n"
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_ordinary_input_success",
+      "what": "requests.get calls",
+      "expected": [
+        [
+          "",
+          [
+            "https://example.com/"
+          ],
+          {
+            "timeout": 2
+          }
+        ]
+      ],
+      "actual": [
+        [
+          [
+            "https://example.com/"
+          ],
+          {
+            "timeout": 2
+          }
+        ]
+      ]
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_other_request_errors_still_propagate",
+      "precondition": "InstaDownloader/insta_down.py:25",
+      "source": "except requests.ConnectionError",
+      "why": "no other except clause exists, so ReadTimeout is not handled"
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_other_request_errors_still_propagate",
+      "what": "stdout",
+      "expected": "",
+      "actual": ""
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_smallest_input_defaults_and_success",
+      "precondition": "InstaDownloader/insta_down.py:16",
+      "source": "def connection(",
+      "why": "public signature: url and timeout both have defaults"
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_smallest_input_defaults_and_success",
+      "precondition": "InstaDownloader/insta_down.py:18",
+      "source": "requests.get(url, timeout=timeout)",
+      "why": "the only network call; receives url and timeout"
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_smallest_input_defaults_and_success",
+      "what": "default arguments",
+      "expected": [
+        [
+          "url",
+          "http://www.google.com/"
+        ],
+        [
+          "timeout",
+          5
+        ]
+      ],
+      "actual": [
+        [
+          "url",
+          "http://www.google.com/"
+        ],
+        [
+          "timeout",
+          5
+        ]
+      ]
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_smallest_input_defaults_and_success",
+      "what": "return value",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_smallest_input_defaults_and_success",
+      "what": "stdout",
+      "expected": "You're connected to internet\n\n",
+      "actual": "You're connected to internet\n\n"
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_smallest_input_defaults_and_success",
+      "what": "requests.get calls",
+      "expected": [
+        [
+          "",
+          [
+            "http://www.google.com/"
+          ],
+          {
+            "timeout": 5
+          }
+        ]
+      ],
+      "actual": [
+        [
+          [
+            "http://www.google.com/"
+          ],
+          {
+            "timeout": 5
+          }
+        ]
+      ]
+    },
+    {
+      "test": "insta_down_test.ConnectionTests.test_smallest_input_defaults_and_success",
+      "what": "raise_for_status calls",
+      "expected": 1,
+      "actual": 1
+    }
+  ]
+}
