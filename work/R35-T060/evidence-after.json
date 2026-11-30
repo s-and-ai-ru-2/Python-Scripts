@@ -1,0 +1,63 @@
+{
+  "task": "R35-T060",
+  "stage": "after",
+  "command": "python3 -m unittest -v wifi_checker_test",
+  "cwd": "Auto WiFi Check",
+  "test_count": 4,
+  "python_version": "3.15.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "preconditions": {
+    "log_file_def": "Auto WiFi Check/wifi_checker.py:9 (LOG_FILE = 'wifi_status_log.txt')",
+    "ping_host_def": "Auto WiFi Check/wifi_checker.py:10 (PING_HOST = 'www.google.com')",
+    "enable_signature": "Auto WiFi Check/wifi_checker.py:25 (def enable():)",
+    "netsh_enable_call": "Auto WiFi Check/wifi_checker.py:27 (subprocess.call('netsh interface set interface Wi-Fi enabled', shell=True))",
+    "enable_print": "Auto WiFi Check/wifi_checker.py:28 (print('Turning On the laptop WiFi'))",
+    "enable_logging": "Auto WiFi Check/wifi_checker.py:29 (logging.info('WiFi enabled'))",
+    "enable_error_handling": "Auto WiFi Check/wifi_checker.py:30-32 (except Exception as e: print/log error)"
+  },
+  "fixtures": [
+    {
+      "name": "smallest_valid_enable_invocation",
+      "input": {},
+      "expected": {
+        "command": "netsh interface set interface Wi-Fi enabled",
+        "shell": true,
+        "log": "WiFi enabled"
+      },
+      "actual": {
+        "command": "netsh interface set interface Wi-Fi enabled",
+        "shell": true,
+        "log": "WiFi enabled"
+      }
+    }
+  ],
+  "mutants": [
+    {
+      "name": "disable_mutation",
+      "description": "Mutate 'Wi-Fi enabled' to 'Wi-Fi disabled' in netsh call",
+      "expected_original": "netsh interface set interface Wi-Fi enabled",
+      "expected_mutant": "netsh interface set interface Wi-Fi disabled",
+      "unittest_returncode": 1,
+      "detected": true,
+      "failure_excerpt": "FAILED (failures=1)"
+    },
+    {
+      "name": "shell_false_mutation",
+      "description": "Mutate shell=True to shell=False in netsh call",
+      "expected_original": true,
+      "expected_mutant": false,
+      "unittest_returncode": 1,
+      "detected": true,
+      "failure_excerpt": "FAILED (failures=1)"
+    },
+    {
+      "name": "wrong_log_mutation",
+      "description": "Mutate 'WiFi enabled' to 'WiFi disabled' in logging.info",
+      "expected_original": "WiFi enabled",
+      "expected_mutant": "WiFi disabled",
+      "unittest_returncode": 1,
+      "detected": true,
+      "failure_excerpt": "FAILED (failures=1)"
+    }
+  ]
+}

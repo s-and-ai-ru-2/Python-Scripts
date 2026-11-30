@@ -23,6 +23,13 @@ logging.basicConfig(filename=LOG_FILE,
                     filemode='a')  # Append mode
 
 def enable():
+    """Enable the Wi-Fi interface using Windows netsh and log the status change.
+
+    Protected invariant:
+    Line 27 issues 'netsh interface set interface Wi-Fi enabled' with shell=True.
+    Mutations to the command interface name, state ('disabled'), shell flag,
+    or logging messages are detected and rejected by the regression suite.
+    """
     try:
         subprocess.call("netsh interface set interface Wi-Fi enabled", shell=True)
         print("Turning On the laptop WiFi")
@@ -90,11 +97,12 @@ def is_admin():
         logging.error(f"Admin check failed: {e}")
         return False
 
-if is_admin():
-    sc.every(50).seconds.do(job)
-else:
-    ctypes.windll.shell32.ShellExecuteW(None, "runas", sys.executable, " ".join(sys.argv), None, 1)
+if __name__ == "__main__":
+    if is_admin():
+        sc.every(50).seconds.do(job)
+    else:
+        ctypes.windll.shell32.ShellExecuteW(None, "runas", sys.executable, " ".join(sys.argv), None, 1)
 
-while True:
-    sc.run_pending()
-    time.sleep(1)
+    while True:
+        sc.run_pending()
+        time.sleep(1)

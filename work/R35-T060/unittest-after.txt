@@ -1,0 +1,15 @@
+Turning On the laptop WiFi
+Turning On the laptop WiFi
+test_enable_exception_handling (wifi_checker_test.TestWifiCheckerEnable.test_enable_exception_handling)
+Lines 30-32 catch and log any exception raised during subprocess invocation. ... ok
+test_enable_logging_message (wifi_checker_test.TestWifiCheckerEnable.test_enable_logging_message)
+Line 29 must log 'WiFi enabled' at INFO level upon success. ... ok
+test_enable_stdout_message (wifi_checker_test.TestWifiCheckerEnable.test_enable_stdout_message)
+Line 28 must output 'Turning On the laptop WiFi' to stdout. ... ok
+test_netsh_command_enables_wifi (wifi_checker_test.TestWifiCheckerEnable.test_netsh_command_enables_wifi)
+Line 27 must invoke netsh with 'Wi-Fi enabled' and shell=True. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+OK
