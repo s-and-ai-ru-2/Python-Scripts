@@ -1,0 +1,130 @@
+{
+  "task": "R35-T055",
+  "stage": "after",
+  "command": "python3 -m unittest -v VideoDownloader_test",
+  "cwd": "Video Downloader",
+  "test_count": 5,
+  "exit_code": 0,
+  "python_version": "3.9.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "preconditions": {
+    "pytube_import": "Video Downloader/VideoDownloader.py:1 (from pytube import YouTube)",
+    "link_input": "Video Downloader/VideoDownloader.py:2 (link = input('Enter the link: '))",
+    "youtube_init": "Video Downloader/VideoDownloader.py:3 (video = YouTube(link))",
+    "highest_stream": "Video Downloader/VideoDownloader.py:4 (stream = video.streams.get_highest_resolution())",
+    "stream_download": "Video Downloader/VideoDownloader.py:5 (stream.download())"
+  },
+  "observable_dependencies": [
+    "pytube.YouTube (external HTTP/network YouTube client)",
+    "builtins.input (interactive stdin prompt 'Enter the link: ')",
+    "stream.download() (network download and local file output)"
+  ],
+  "cases": [
+    {
+      "name": "smallest_valid_input",
+      "input": {
+        "link": "https://youtu.be/a"
+      },
+      "expected": {
+        "prompts": [
+          "Enter the link: "
+        ],
+        "calls": [
+          [
+            "init",
+            "https://youtu.be/a"
+          ],
+          [
+            "get_highest_resolution",
+            "https://youtu.be/a"
+          ],
+          [
+            "download",
+            "https://youtu.be/a",
+            "720p"
+          ]
+        ],
+        "downloaded": true
+      },
+      "actual": {
+        "prompts": [
+          "Enter the link: "
+        ],
+        "calls": [
+          [
+            "init",
+            "https://youtu.be/a"
+          ],
+          [
+            "get_highest_resolution",
+            "https://youtu.be/a"
+          ],
+          [
+            "download",
+            "https://youtu.be/a",
+            "720p"
+          ]
+        ],
+        "downloaded": true
+      },
+      "matched": true
+    },
+    {
+      "name": "ordinary_valid_input",
+      "input": {
+        "link": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      },
+      "expected": {
+        "prompts": [
+          "Enter the link: "
+        ],
+        "calls": [
+          [
+            "init",
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          ],
+          [
+            "get_highest_resolution",
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          ],
+          [
+            "download",
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            "720p"
+          ]
+        ],
+        "downloaded": true
+      },
+      "actual": {
+        "prompts": [
+          "Enter the link: "
+        ],
+        "calls": [
+          [
+            "init",
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          ],
+          [
+            "get_highest_resolution",
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          ],
+          [
+            "download",
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            "720p"
+          ]
+        ],
+        "downloaded": true
+      },
+      "matched": true
+    }
+  ],
+  "isolation_summary": {
+    "repeat_match": true,
+    "isolated_after_other_input": true
+  },
+  "failure_propagation": {
+    "broken_exit_code": 1,
+    "detected": true
+  }
+}

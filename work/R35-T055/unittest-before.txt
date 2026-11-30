@@ -1,0 +1,34 @@
+test_direct_dependency_seam_if_present (VideoDownloader_test.TestVideoDownloaderDeterminism)
+When download_video seam exists, passing explicit link skips input_fn. ... FAIL
+test_main_entrypoint_execution (VideoDownloader_test.TestVideoDownloaderDeterminism)
+Running VideoDownloader.py as __main__ prompts once and downloads highest resolution. ... ok
+test_ordinary_valid_input (VideoDownloader_test.TestVideoDownloaderDeterminism)
+Ordinary YouTube watch URL executes exact YouTube->streams->download sequence. ... ok
+test_repeatability_and_input_isolation (VideoDownloader_test.TestVideoDownloaderDeterminism)
+Same fixture twice in fresh state and once after another input yields identical results. ... ok
+test_smallest_valid_input (VideoDownloader_test.TestVideoDownloaderDeterminism)
+Smallest valid input URL 'https://youtu.be/a' runs full stream download flow. ... ok
+
+======================================================================
+FAIL: test_direct_dependency_seam_if_present (VideoDownloader_test.TestVideoDownloaderDeterminism)
+When download_video seam exists, passing explicit link skips input_fn.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/garvitjain/.gemini/antigravity/scratch/Python-Scripts/Video Downloader/VideoDownloader_test.py", line 191, in test_direct_dependency_seam_if_present
+    spec.loader.exec_module(mod)
+  File "<frozen importlib._bootstrap_external>", line 850, in exec_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+  File "/Users/garvitjain/.gemini/antigravity/scratch/Python-Scripts/Video Downloader/VideoDownloader.py", line 2, in <module>
+    link = input("Enter the link: ")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1152, in _execute_mock_call
+    raise effect
+AssertionError: input should not be called on import or explicit link
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=1)

@@ -1,0 +1,15 @@
+test_direct_dependency_seam_if_present (VideoDownloader_test.TestVideoDownloaderDeterminism)
+When download_video seam exists, passing explicit link skips input_fn. ... ok
+test_main_entrypoint_execution (VideoDownloader_test.TestVideoDownloaderDeterminism)
+Running VideoDownloader.py as __main__ prompts once and downloads highest resolution. ... ok
+test_ordinary_valid_input (VideoDownloader_test.TestVideoDownloaderDeterminism)
+Ordinary YouTube watch URL executes exact YouTube->streams->download sequence. ... ok
+test_repeatability_and_input_isolation (VideoDownloader_test.TestVideoDownloaderDeterminism)
+Same fixture twice in fresh state and once after another input yields identical results. ... ok
+test_smallest_valid_input (VideoDownloader_test.TestVideoDownloaderDeterminism)
+Smallest valid input URL 'https://youtu.be/a' runs full stream download flow. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
