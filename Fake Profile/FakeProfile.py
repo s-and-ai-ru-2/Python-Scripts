@@ -11,7 +11,9 @@ def generate_fake_profiles(num_profiles: int) -> List[dict]:
     Generate a list of fake profiles.
 
     Args:
-        num_profiles (int): Number of profiles to generate.
+        num_profiles (int): Number of profiles to generate. A direct call with
+            a non-positive integer returns an empty list without using Faker.
+            The interactive prompt separately requires at least one profile.
 
     Returns:
         List[dict]: A list of dictionaries where each represents a profile.
