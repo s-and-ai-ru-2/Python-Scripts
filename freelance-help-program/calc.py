@@ -54,6 +54,11 @@ class CalculateApp:
             self.file_entry.insert(0, "Invalid file format")
 
     def calculate_payment(self, file_path, pay_per_hour):
+        """Write same-day durations and payments to a separate workbook.
+
+        Column A and B contain time values below the header row. The method
+        uses the current date for both times and reports the total in the UI.
+        """
         try:
             # Implement your logic to calculate the payment based on the hours in the xl file
             wb = openpyxl.load_workbook(file_path)
