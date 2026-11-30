@@ -4,6 +4,11 @@ import math
 
 
 def GenerateRandomColorValue():
+    """Return independent red, green, and blue draws from 0 through 255.
+
+    This takes no arguments, advances the random generator by three draws,
+    and leaves the display untouched.
+    """
     r = random.randint(0, 255)
     g = random.randint(0, 255)
     b = random.randint(0, 255)
