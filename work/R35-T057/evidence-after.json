@@ -1,0 +1,203 @@
+{
+  "task": "R35-T057",
+  "stage": "after",
+  "command": "python3 -m unittest -v dik2_1_test",
+  "cwd": "Road-Lane-Detection",
+  "test_count": 5,
+  "python_version": "3.15.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "preconditions": {
+    "import_cv2": "Road-Lane-Detection/dik2_1.py:1 (import cv2)",
+    "import_numpy": "Road-Lane-Detection/dik2_1.py:2 (import numpy as np)",
+    "canny_function_signature": "Road-Lane-Detection/dik2_1.py:4 (def canny_edge_detection(frame):)",
+    "cvtColor_grayscale": "Road-Lane-Detection/dik2_1.py:5 (gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY))",
+    "gaussian_blur": "Road-Lane-Detection/dik2_1.py:6 (blur = cv2.GaussianBlur(gray, (5, 5), 0))",
+    "canny_thresholds": "Road-Lane-Detection/dik2_1.py:7 (edges = cv2.Canny(blur, 50, 150))",
+    "return_edges": "Road-Lane-Detection/dik2_1.py:8 (return edges)",
+    "vds_anchor": "Road-Lane-Detection/dik2_1.py:54 (vds = ['lane5.mp4'])"
+  },
+  "cases": [
+    {
+      "name": "smallest_valid_input_zero_frame",
+      "input": {
+        "shape": [
+          5,
+          5,
+          3
+        ],
+        "fill": 0
+      },
+      "expected": {
+        "output_shape": [
+          5,
+          5
+        ],
+        "edge_sum": 0,
+        "has_edges": false,
+        "calls": [
+          [
+            "cvtColor",
+            [
+              5,
+              5,
+              3
+            ],
+            6
+          ],
+          [
+            "GaussianBlur",
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            0
+          ],
+          [
+            "Canny",
+            [
+              5,
+              5
+            ],
+            50,
+            150
+          ]
+        ]
+      },
+      "actual": {
+        "output_shape": [
+          5,
+          5
+        ],
+        "edge_sum": 0,
+        "has_edges": false,
+        "calls": [
+          [
+            "cvtColor",
+            [
+              5,
+              5,
+              3
+            ],
+            6
+          ],
+          [
+            "GaussianBlur",
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            0
+          ],
+          [
+            "Canny",
+            [
+              5,
+              5
+            ],
+            50,
+            150
+          ]
+        ]
+      }
+    },
+    {
+      "name": "ordinary_input_with_edge",
+      "input": {
+        "shape": [
+          20,
+          20,
+          3
+        ],
+        "fill": 255
+      },
+      "expected": {
+        "output_shape": [
+          20,
+          20
+        ],
+        "edge_sum": 255,
+        "has_edges": true,
+        "calls": [
+          [
+            "cvtColor",
+            [
+              20,
+              20,
+              3
+            ],
+            6
+          ],
+          [
+            "GaussianBlur",
+            [
+              20,
+              20
+            ],
+            [
+              5,
+              5
+            ],
+            0
+          ],
+          [
+            "Canny",
+            [
+              20,
+              20
+            ],
+            50,
+            150
+          ]
+        ]
+      },
+      "actual": {
+        "output_shape": [
+          20,
+          20
+        ],
+        "edge_sum": 255,
+        "has_edges": true,
+        "calls": [
+          [
+            "cvtColor",
+            [
+              20,
+              20,
+              3
+            ],
+            6
+          ],
+          [
+            "GaussianBlur",
+            [
+              20,
+              20
+            ],
+            [
+              5,
+              5
+            ],
+            0
+          ],
+          [
+            "Canny",
+            [
+              20,
+              20
+            ],
+            50,
+            150
+          ]
+        ]
+      }
+    }
+  ]
+}

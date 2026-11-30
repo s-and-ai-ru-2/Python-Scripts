@@ -1,0 +1,15 @@
+test_docstring_worked_example_executes (dik2_1_test.TestCannyEdgeDetection.test_docstring_worked_example_executes)
+Docstring example on canny_edge_detection is present and passes doctest verification. ... skipped 'Docstring not yet added (pre-edit baseline)'
+test_intermediate_transformations_and_thresholds (dik2_1_test.TestCannyEdgeDetection.test_intermediate_transformations_and_thresholds)
+Decisive thresholds 50 and 150 and (5, 5) kernel are passed to Canny and GaussianBlur. ... ok
+test_ordinary_input_with_edge (dik2_1_test.TestCannyEdgeDetection.test_ordinary_input_with_edge)
+Ordinary input (20x20 frame with contrast edge) produces 20x20 binary edge map. ... ok
+test_smallest_valid_input (dik2_1_test.TestCannyEdgeDetection.test_smallest_valid_input)
+Smallest valid input (5x5 uniform zero frame) produces 5x5 zero edge map. ... ok
+test_source_fixture_data_anchor (dik2_1_test.TestCannyEdgeDetection.test_source_fixture_data_anchor)
+Source fixture anchor vds = ['lane5.mp4'] is present. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK (skipped=1)

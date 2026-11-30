@@ -2,6 +2,42 @@ import cv2
 import numpy as np
 
 def canny_edge_detection(frame):
+    """Detect edges in an input BGR frame using Canny edge detection.
+
+    State flow and intermediate transformations:
+    1. Input: 3-channel BGR frame of shape (H, W, 3) and uint8 dtype.
+    2. Decisive transition 1 (Grayscale conversion):
+       `gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)`
+       Converts the (H, W, 3) color frame to single-channel (H, W) grayscale representation.
+    3. Decisive transition 2 (Gaussian blur noise reduction):
+       `blur = cv2.GaussianBlur(gray, (5, 5), 0)`
+       Applies a 5x5 Gaussian kernel smoothing high-frequency noise.
+    4. Decisive transition 3 (Canny edge thresholding):
+       `edges = cv2.Canny(blur, 50, 150)`
+       Applies gradient intensity calculation with hysteresis thresholds (50, 150),
+       returning a binary edge map of shape (H, W) with pixel values in {0, 255}.
+
+    Examples
+    --------
+    Smallest valid input (5x5 uniform zero frame):
+    >>> from dik2_1 import canny_edge_detection
+    >>> import numpy as np
+    >>> frame = np.zeros((5, 5, 3), dtype=np.uint8)
+    >>> edges = canny_edge_detection(frame)
+    >>> edges.shape
+    (5, 5)
+    >>> int(edges.sum())
+    0
+
+    Ordinary input (20x20 frame with contrast edge):
+    >>> frame = np.zeros((20, 20, 3), dtype=np.uint8)
+    >>> frame[5:15, 5:15] = 255
+    >>> edges = canny_edge_detection(frame)
+    >>> edges.shape
+    (20, 20)
+    >>> bool(edges.any())
+    True
+    """
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     blur = cv2.GaussianBlur(gray, (5, 5), 0)
     edges = cv2.Canny(blur, 50, 150)
@@ -66,19 +102,20 @@ def process_frame(frame):
 
 vds = ['lane5.mp4']#add more of your own videos here
 
-cap = cv2.VideoCapture('videos/'+vds[0])
-while(cap.isOpened()):
-    ret, frame = cap.read()
-    if not ret:
-        break
+if __name__ == '__main__':
+    cap = cv2.VideoCapture('videos/'+vds[0])
+    while(cap.isOpened()):
+        ret, frame = cap.read()
+        if not ret:
+            break
 
-    result = process_frame(frame)
-    cv2.imshow('Lane Detection', result)
-    road_cont_mask = detect_road_region(frame)
-    cv2.imshow('Lane Detection2', road_cont_mask)
+        result = process_frame(frame)
+        cv2.imshow('Lane Detection', result)
+        road_cont_mask = detect_road_region(frame)
+        cv2.imshow('Lane Detection2', road_cont_mask)
 
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-        break
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            break
 
-cap.release()
-cv2.destroyAllWindows()
+    cap.release()
+    cv2.destroyAllWindows()
