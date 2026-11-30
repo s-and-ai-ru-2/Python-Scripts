@@ -1,4 +1,10 @@
 def pigeonhole_sort(arr):
+    """Sort integer sequence ``arr`` in place in ascending order and return ``None``.
+
+    Failure path: for an empty input ``[]``, ``min(arr)`` raises ``ValueError``
+    before any element is written, leaving ``arr`` unmodified. The smallest
+    supported collection is a single-element list (e.g., ``[1]``).
+    """
     # Find the minimum and maximum values in the array
     min_val = min(arr)
     max_val = max(arr)

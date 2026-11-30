@@ -1,0 +1,15 @@
+test_already_ordered_and_reversed_fixtures (pigeonhole_test.TestPigeonholeSort.test_already_ordered_and_reversed_fixtures)
+Already ordered [1, 2, 3] and reversed [3, 2, 1] both yield [1, 2, 3]. ... ok
+test_empty_input_raises_value_error_and_recovers (pigeonhole_test.TestPigeonholeSort.test_empty_input_raises_value_error_and_recovers)
+Empty list [] reaches line 3 min(arr) ValueError without corrupting state. ... ok
+test_smallest_supported_collection (pigeonhole_test.TestPigeonholeSort.test_smallest_supported_collection)
+Smallest supported collection ([1]) remains [1] and returns None. ... ok
+test_unsorted_distinct_fixture (pigeonhole_test.TestPigeonholeSort.test_unsorted_distinct_fixture)
+Unsorted [3, 1, 2] is sorted in place to [1, 2, 3]. ... ok
+test_unsorted_duplicates_fixture (pigeonhole_test.TestPigeonholeSort.test_unsorted_duplicates_fixture)
+Duplicate fixture [2, 2, 1] is sorted in place to [1, 2, 2]. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
