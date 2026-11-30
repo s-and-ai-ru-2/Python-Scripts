@@ -1,0 +1,58 @@
+{
+  "command": "/Users/saksham/Desktop/snaitask/Python-Scripts/.venv/bin/python3 -B -I -m unittest discover -v -s /Users/saksham/Python-Scripts-T038/Star Pattern -p test_starPattern.py",
+  "exit_code": 0,
+  "tests_run": 8,
+  "tool_versions": {
+    "python": "3.9.6",
+    "platform": "macOS-27.2-arm64-arm-64bit"
+  },
+  "precondition_source_lines": {
+    "empty branch: range(1, n+1) is empty for n<1": "starPattern.py:11",
+    "stars printed per row": "starPattern.py:13",
+    "newline after each row": "starPattern.py:14",
+    "input read at import (mocked)": "starPattern.py:17",
+    "module-level call starPattern(n)": "starPattern.py:18"
+  },
+  "expected_vs_actual": [
+    {
+      "case": "empty branch: n=0",
+      "input_n": 0,
+      "expected_stdout": "",
+      "actual_stdout": "",
+      "returned": null,
+      "match": true
+    },
+    {
+      "case": "empty branch: n=-3",
+      "input_n": -3,
+      "expected_stdout": "",
+      "actual_stdout": "",
+      "returned": null,
+      "match": true
+    },
+    {
+      "case": "smallest non-empty: n=1",
+      "input_n": 1,
+      "expected_stdout": "* \n",
+      "actual_stdout": "* \n",
+      "returned": null,
+      "match": true
+    },
+    {
+      "case": "ordinary: n=3",
+      "input_n": 3,
+      "expected_stdout": "* \n* * \n* * * \n",
+      "actual_stdout": "* \n* * \n* * * \n",
+      "returned": null,
+      "match": true
+    },
+    {
+      "case": "valid call after empty case: n=2",
+      "input_n": 2,
+      "expected_stdout": "* \n* * \n",
+      "actual_stdout": "* \n* * \n",
+      "returned": null,
+      "match": true
+    }
+  ]
+}
