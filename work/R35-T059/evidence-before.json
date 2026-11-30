@@ -1,0 +1,132 @@
+{
+  "task": "R35-T059",
+  "stage": "before",
+  "command": "python3 -m unittest -v art2_test",
+  "cwd": "Turtle Art",
+  "test_count": 4,
+  "python_version": "3.15.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "preconditions": {
+    "turtle_imports": "Turtle Art/art2.py:1 (from turtle import *)",
+    "random_import": "Turtle Art/art2.py:2 (import random)",
+    "speed_setup": "Turtle Art/art2.py:3 (speed(-1))",
+    "width_setup": "Turtle Art/art2.py:4 (width(3))",
+    "colors_anchor": "Turtle Art/art2.py:5 (colors = ['sky blue', 'navy', \"steel blue\", 'cyan'])",
+    "main_signature": "Turtle Art/art2.py:7 (def main():)",
+    "loop_range": "Turtle Art/art2.py:8 (for i in range(0, 204, 2):)",
+    "random_shuffle": "Turtle Art/art2.py:9 (random.shuffle(colors))",
+    "color_call": "Turtle Art/art2.py:10 (color(colors[0]))",
+    "circle_call": "Turtle Art/art2.py:11 (circle(10+i, 100, 2))",
+    "top_level_guard": "Turtle Art/art2.py:13-16 (if __name__ == '__main__': ht(); main(); mainloop())"
+  },
+  "fixtures": [
+    {
+      "name": "smallest_valid_input_single_step",
+      "input": {
+        "iterations": 1
+      },
+      "expected": {
+        "shuffle_calls": 1,
+        "turtle_calls": 2,
+        "first_circle_radius": 10
+      },
+      "actual": {
+        "shuffle_calls": 1,
+        "turtle_calls": 2,
+        "first_circle_radius": 10
+      }
+    },
+    {
+      "name": "ordinary_input_102_iterations",
+      "input": {
+        "iterations": 102
+      },
+      "expected": {
+        "shuffle_calls": 102,
+        "turtle_calls": 204,
+        "first_circle_radius": 10,
+        "last_circle_radius": 212
+      },
+      "actual": {
+        "shuffle_calls": 102,
+        "turtle_calls": 204,
+        "first_circle_radius": 10,
+        "last_circle_radius": 212
+      }
+    }
+  ],
+  "experiment": {
+    "seed": 2601010077,
+    "scaling_by_iteration_count_N": [
+      {
+        "loop_iterations_N": 10,
+        "repetitions": 5,
+        "total_operations_per_run": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "expected_operations": 30,
+        "median_ns": 54875,
+        "range_ns": [
+          51458,
+          178417
+        ]
+      },
+      {
+        "loop_iterations_N": 50,
+        "repetitions": 5,
+        "total_operations_per_run": [
+          150,
+          150,
+          150,
+          150,
+          150
+        ],
+        "expected_operations": 150,
+        "median_ns": 209458,
+        "range_ns": [
+          203000,
+          214625
+        ]
+      },
+      {
+        "loop_iterations_N": 102,
+        "repetitions": 5,
+        "total_operations_per_run": [
+          306,
+          306,
+          306,
+          306,
+          306
+        ],
+        "expected_operations": 306,
+        "median_ns": 410250,
+        "range_ns": [
+          403417,
+          588083
+        ]
+      },
+      {
+        "loop_iterations_N": 500,
+        "repetitions": 5,
+        "total_operations_per_run": [
+          1500,
+          1500,
+          1500,
+          1500,
+          1500
+        ],
+        "expected_operations": 1500,
+        "median_ns": 2190958,
+        "range_ns": [
+          2056375,
+          6069708
+        ]
+      }
+    ]
+  },
+  "complexity_statement": "Time complexity of main() is O(N) where N = (stop - start) // step = 102 iterations for the default range(0, 204, 2). Each iteration performs exactly 1 random.shuffle and 2 turtle drawing operations (color, circle), yielding exactly 3N total algorithm operations (observed exactly 3N operations for N in {10, 50, 102, 500}). Auxiliary space complexity is O(1) as the 4-element colors list is shuffled in-place."
+}

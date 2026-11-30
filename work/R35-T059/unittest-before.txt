@@ -1,0 +1,13 @@
+test_circle_radii_monotonically_increasing (art2_test.TestTurtleArtMain.test_circle_radii_monotonically_increasing)
+Circle call radius parameter starts at 10 and increases strictly by 2 up to 212. ... ok
+test_colors_source_fixture_anchor (art2_test.TestTurtleArtMain.test_colors_source_fixture_anchor)
+Precondition line 5 defines exact color list ['sky blue', 'navy', 'steel blue', 'cyan']. ... ok
+test_ordinary_input_102_iterations (art2_test.TestTurtleArtMain.test_ordinary_input_102_iterations)
+Ordinary main() execution performs exactly 102 loop iterations with 204 turtle calls. ... ok
+test_smallest_valid_input_single_step (art2_test.TestTurtleArtMain.test_smallest_valid_input_single_step)
+Smallest valid loop step performs exactly 1 shuffle, 1 color, and 1 circle call. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+OK
