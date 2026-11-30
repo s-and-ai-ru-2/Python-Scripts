@@ -1,0 +1,17 @@
+test_distance_lower_clamp_boundaries (main_test.TestHandVolumeBoundaries)
+Distance < 50 (0, 49) and == 50 yield Percent=0; distance=52 yields Percent=1. ... ok
+test_finger_gate_strict_inequality_boundaries (main_test.TestHandVolumeBoundaries)
+Strict > on thumb (line 56) and < on index (line 63) gate Percent updates. ... ok
+test_ordinary_interior_and_upper_clamp_boundaries (main_test.TestHandVolumeBoundaries)
+Ordinary distance=150 gives Percent=50; 248->99, 250->100, 251/300->100. ... ok
+test_percent_to_volume_domain_boundary (main_test.TestHandVolumeBoundaries)
+Percent=-9 is valid in log((P/10)+1), while Percent<=-10 raises ValueError. ... ok
+test_smallest_valid_input_empty_landmarks (main_test.TestHandVolumeBoundaries)
+Smallest valid input (lmList=[]) defaults Percent=0 -> volume=-65.25, height=340. ... ok
+test_source_fixture_anchors (main_test.TestHandVolumeBoundaries)
+Anchors wCam, hCam = 640, 480 (line 1) and plocX, plocY = 0, 0 (line 6) hold. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.007s
+
+OK
