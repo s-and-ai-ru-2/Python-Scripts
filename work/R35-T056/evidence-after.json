@@ -1,0 +1,113 @@
+{
+  "task": "R35-T056",
+  "stage": "after",
+  "command": "python3 -m unittest -v post_tweet_test",
+  "cwd": "Twitter Selenium Bot",
+  "test_count": 5,
+  "python_version": "3.15.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "preconditions": {
+    "import_os": "Twitter Selenium Bot/post_tweet.py:1 (import os)",
+    "import_twitter_bot": "Twitter Selenium Bot/post_tweet.py:2 (from twitter_bot_class import TwitterBot)",
+    "entry_point": "Twitter Selenium Bot/post_tweet.py:4 (if __name__ == '__main__':)",
+    "bot_instantiation": "Twitter Selenium Bot/post_tweet.py:6 (pj = TwitterBot(os.environ['EMAIL'], os.environ['PASSWORD']))",
+    "login_call": "Twitter Selenium Bot/post_tweet.py:7 (pj.login())",
+    "post_tweets_call": "Twitter Selenium Bot/post_tweet.py:8 (pj.post_tweets(\"My bot's first tweet!\"))",
+    "logout_call": "Twitter Selenium Bot/post_tweet.py:9 (pj.logout())",
+    "exception_handling": "Twitter Selenium Bot/post_tweet.py:10-12 (except Exception as e: pj.logout(); print(e))"
+  },
+  "cases": [
+    {
+      "name": "smallest_valid_input",
+      "input": {
+        "email": "",
+        "password": "",
+        "text": ""
+      },
+      "expected": {
+        "calls": [
+          [
+            "init",
+            "",
+            ""
+          ],
+          [
+            "login"
+          ],
+          [
+            "post_tweets",
+            ""
+          ],
+          [
+            "logout"
+          ]
+        ]
+      },
+      "actual": {
+        "calls": [
+          [
+            "init",
+            "",
+            ""
+          ],
+          [
+            "login"
+          ],
+          [
+            "post_tweets",
+            ""
+          ],
+          [
+            "logout"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "ordinary_input",
+      "input": {
+        "email": "user@test.org",
+        "password": "mypassword123",
+        "text": "My bot's first tweet!"
+      },
+      "expected": {
+        "calls": [
+          [
+            "init",
+            "user@test.org",
+            "mypassword123"
+          ],
+          [
+            "login"
+          ],
+          [
+            "post_tweets",
+            "My bot's first tweet!"
+          ],
+          [
+            "logout"
+          ]
+        ]
+      },
+      "actual": {
+        "calls": [
+          [
+            "init",
+            "user@test.org",
+            "mypassword123"
+          ],
+          [
+            "login"
+          ],
+          [
+            "post_tweets",
+            "My bot's first tweet!"
+          ],
+          [
+            "logout"
+          ]
+        ]
+      }
+    }
+  ]
+}

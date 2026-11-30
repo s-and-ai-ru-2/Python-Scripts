@@ -1,0 +1,15 @@
+test_default_env_variables_fallback (post_tweet_test.TestTwitterBotPostTweet.test_default_env_variables_fallback)
+When credentials are None, reads EMAIL and PASSWORD from os.environ. ... ok
+test_exception_handling_cleans_up_via_logout (post_tweet_test.TestTwitterBotPostTweet.test_exception_handling_cleans_up_via_logout)
+When an exception occurs during posting, logout is guaranteed and error is printed. ... ok
+test_module_main_execution (post_tweet_test.TestTwitterBotPostTweet.test_module_main_execution)
+Executing module directly as __main__ runs the posting workflow. ... ok
+test_ordinary_valid_input (post_tweet_test.TestTwitterBotPostTweet.test_ordinary_valid_input)
+Ordinary input posts the specified tweet text and logs out. ... ok
+test_smallest_valid_input (post_tweet_test.TestTwitterBotPostTweet.test_smallest_valid_input)
+Smallest valid input (empty strings) executes full login->post->logout lifecycle. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
