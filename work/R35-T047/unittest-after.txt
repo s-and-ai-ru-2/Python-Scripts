@@ -1,0 +1,15 @@
+test_docstring_worked_example_executes (main_test.TestPasswordStrengthMain.test_docstring_worked_example_executes)
+Docstring example on main() is present and passes doctest verification. ... ok
+test_ordinary_moderate_input (main_test.TestPasswordStrengthMain.test_ordinary_moderate_input)
+Ordinary moderate input 'abc12345' prints class 1 / 2. ... ok
+test_ordinary_strong_input_and_int_coercion (main_test.TestPasswordStrengthMain.test_ordinary_strong_input_and_int_coercion)
+Ordinary input 'P@ssw0rd!9' traces intermediate scalar-like predict result to class 2. ... ok
+test_smallest_nonempty_input (main_test.TestPasswordStrengthMain.test_smallest_nonempty_input)
+Smallest non-empty input 'a' maps via predict->int to weak classification 0. ... ok
+test_smallest_valid_empty_input (main_test.TestPasswordStrengthMain.test_smallest_valid_empty_input)
+Smallest valid input '' maps via predict->int to weak classification 0. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.021s
+
+OK
