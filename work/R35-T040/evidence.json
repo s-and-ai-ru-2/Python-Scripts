@@ -1,0 +1,93 @@
+{
+  "command": "/Library/Developer/CommandLineTools/usr/bin/python3 -B -I -m unittest discover -v -s /Users/saksham/Python-Scripts-T040/HTML to Images -p test_html_to_images.py",
+  "tests_run": 7,
+  "exit_code": 0,
+  "tool_versions": {
+    "python": "3.9.6",
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "html2image": "not used (module is faked in tests)"
+  },
+  "precondition_source_lines": {
+    "three input() reads (path, image name, background)": [
+      "html-to-images.py:5",
+      "html-to-images.py:6",
+      "html-to-images.py:7"
+    ],
+    "protected condition": [
+      "html-to-images.py:8"
+    ],
+    "css string built only when background non-empty": [
+      "html-to-images.py:9"
+    ],
+    "screenshot with css_str": [
+      "html-to-images.py:11"
+    ],
+    "screenshot without css_str (else branch)": [
+      "html-to-images.py:14"
+    ],
+    "open(file, errors='ignore') (both branches)": [
+      "html-to-images.py:10",
+      "html-to-images.py:13"
+    ]
+  },
+  "original_test_results": {
+    "test_html2image_constructed_once_without_arguments": "ok",
+    "test_html_content_passed_through_unchanged": "ok",
+    "test_missing_file_error_propagates_without_screenshot": "ok",
+    "test_one_char_background_still_applies_css": "ok",
+    "test_ordinary_input_applies_background_css": "ok",
+    "test_preconditions_named_in_source": "ok",
+    "test_smallest_input_empty_background_omits_css": "ok"
+  },
+  "mutants": [
+    {
+      "mutant": "boundary >0 -> >=0 (empty background wrongly adds css)",
+      "source_line": "html-to-images.py:8",
+      "original_line": "if len(background)>0:",
+      "mutated_line": "if len(background)>=0:",
+      "named_test": "test_smallest_input_empty_background_omits_css",
+      "original_result": "ok",
+      "mutant_result": "FAIL",
+      "mutant_failing_tests": [
+        "test_preconditions_named_in_source",
+        "test_smallest_input_empty_background_omits_css"
+      ],
+      "changed_diff_lines": 2,
+      "failure_is_semantic": true,
+      "mutant_failure_excerpt": [
+        "+ [('', (), {'save_as': 'a.png'})]",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 7 tests in 0.007s",
+        "",
+        "FAILED (failures=2)"
+      ],
+      "pass": true
+    },
+    {
+      "mutant": "boundary >0 -> >1 (one-char background wrongly dropped)",
+      "source_line": "html-to-images.py:8",
+      "original_line": "if len(background)>0:",
+      "mutated_line": "if len(background)>1:",
+      "named_test": "test_one_char_background_still_applies_css",
+      "original_result": "ok",
+      "mutant_result": "FAIL",
+      "mutant_failing_tests": [
+        "test_one_char_background_still_applies_css",
+        "test_preconditions_named_in_source"
+      ],
+      "changed_diff_lines": 2,
+      "failure_is_semantic": true,
+      "mutant_failure_excerpt": [
+        "First differing element 0:",
+        "('', (), {'save_as': 'a.png'})",
+        "('', (), {'css_str': 'body {background: x;}', 'save_as': 'a.png'})",
+        "",
+        "- [('', (), {'save_as': 'a.png'})]",
+        "+ [('', (), {'css_str': 'body {background: x;}', 'save_as': 'a.png'})]"
+      ],
+      "pass": true
+    }
+  ],
+  "real_source_contains_no_mutation": true
+}
