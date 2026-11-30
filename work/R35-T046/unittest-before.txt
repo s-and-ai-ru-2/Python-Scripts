@@ -1,0 +1,15 @@
+test_extension_extraction_multi_dot_and_no_dot (file_renamer_test.TestRenameFiles.test_extension_extraction_multi_dot_and_no_dot)
+Extension uses file.split('.')[-1] semantics for multi-dot and dotless names. ... ok
+test_module_top_level_cli_invocation (file_renamer_test.TestRenameFiles.test_module_top_level_cli_invocation)
+Top-level prompts forward directory, pattern, and new_name to rename_files. ... ok
+test_ordinary_mixed_directory (file_renamer_test.TestRenameFiles.test_ordinary_mixed_directory)
+Ordinary input renames only start-anchored regex matches in listdir order. ... ok
+test_smallest_empty_directory (file_renamer_test.TestRenameFiles.test_smallest_empty_directory)
+Smallest valid input (empty directory) performs no renames and returns None. ... ok
+test_smallest_single_matching_file (file_renamer_test.TestRenameFiles.test_smallest_single_matching_file)
+Smallest non-empty valid input renames a single matching file with counter 0. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

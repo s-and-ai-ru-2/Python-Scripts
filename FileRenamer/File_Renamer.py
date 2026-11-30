@@ -12,6 +12,11 @@ print("For example: IMG.* will filter files that start with IMG")
 pattern = input("Enter pattern: ")
 new_name = input("Enter the new name: ")
 
+def _build_renamed_path(directory, file, new_name, counter):
+    """Build the destination path for a matched file using its extension and counter."""
+    filetype = file.split('.')[-1]
+    return directory + '/' + new_name + str(counter) + '.' + filetype
+
 def rename_files(directory, pattern, new_name):
     # List all files in the specified directory
     files = os.listdir(directory)
@@ -21,10 +26,9 @@ def rename_files(directory, pattern, new_name):
     for file in files:
         # Check if the file matches the given pattern
         if re.match(pattern, file):
-            # Get the file extension
-            filetype = file.split('.')[-1]
+            target_path = _build_renamed_path(directory, file, new_name, counter)
             # Rename the file with the new base name and counter
-            os.rename(directory + '/' + file, directory + '/' + new_name + str(counter) + '.' + filetype)
+            os.rename(directory + '/' + file, target_path)
             counter += 1  # Increment the counter for the next file
 
 # Call the function to rename files

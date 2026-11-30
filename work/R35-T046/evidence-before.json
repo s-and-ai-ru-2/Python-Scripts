@@ -1,0 +1,145 @@
+{
+  "task": "R35-T046",
+  "stage": "before",
+  "command": "python3 -m unittest -v file_renamer_test",
+  "cwd": "FileRenamer",
+  "test_count": 5,
+  "python_version": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "preconditions": {
+    "public_signature": "FileRenamer/File_Renamer.py:15 (def rename_files(directory, pattern, new_name))",
+    "listdir_dependency": "FileRenamer/File_Renamer.py:17 (files = os.listdir(directory))",
+    "counter_initial_value": "FileRenamer/File_Renamer.py:18 (counter = 0)",
+    "regex_match_anchor": "FileRenamer/File_Renamer.py:23 (if re.match(pattern, file):)",
+    "extension_split": "FileRenamer/File_Renamer.py:25 (filetype = file.split('.')[-1])",
+    "rename_target_format": "FileRenamer/File_Renamer.py:27 (os.rename(directory + '/' + file, directory + '/' + new_name + str(counter) + '.' + filetype))",
+    "counter_increment": "FileRenamer/File_Renamer.py:28 (counter += 1)",
+    "top_level_cli": "FileRenamer/File_Renamer.py:5,12,13,31 (input prompts and top-level call)"
+  },
+  "cases": [
+    {
+      "name": "smallest_empty_directory",
+      "input": {
+        "directory": "d",
+        "pattern": "a",
+        "new_name": "b",
+        "listdir": []
+      },
+      "expected": {
+        "return": null,
+        "rename_calls": []
+      },
+      "actual": {
+        "return": null,
+        "rename_calls": []
+      }
+    },
+    {
+      "name": "smallest_single_matching_file",
+      "input": {
+        "directory": "d",
+        "pattern": "a",
+        "new_name": "b",
+        "listdir": [
+          "a.t"
+        ]
+      },
+      "expected": {
+        "return": null,
+        "rename_calls": [
+          [
+            "d/a.t",
+            "d/b0.t"
+          ]
+        ]
+      },
+      "actual": {
+        "return": null,
+        "rename_calls": [
+          [
+            "d/a.t",
+            "d/b0.t"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "ordinary_mixed_directory",
+      "input": {
+        "directory": "/tmp/photos",
+        "pattern": "IMG.*",
+        "new_name": "holiday_",
+        "listdir": [
+          "IMG_01.jpg",
+          "notes.txt",
+          "IMG_02.png",
+          "backup.IMG.jpg"
+        ]
+      },
+      "expected": {
+        "return": null,
+        "rename_calls": [
+          [
+            "/tmp/photos/IMG_01.jpg",
+            "/tmp/photos/holiday_0.jpg"
+          ],
+          [
+            "/tmp/photos/IMG_02.png",
+            "/tmp/photos/holiday_1.png"
+          ]
+        ]
+      },
+      "actual": {
+        "return": null,
+        "rename_calls": [
+          [
+            "/tmp/photos/IMG_01.jpg",
+            "/tmp/photos/holiday_0.jpg"
+          ],
+          [
+            "/tmp/photos/IMG_02.png",
+            "/tmp/photos/holiday_1.png"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "multi_dot_and_dotless",
+      "input": {
+        "directory": "d",
+        "pattern": ".*",
+        "new_name": "b",
+        "listdir": [
+          "a.tar.gz",
+          "noext"
+        ]
+      },
+      "expected": {
+        "return": null,
+        "rename_calls": [
+          [
+            "d/a.tar.gz",
+            "d/b0.gz"
+          ],
+          [
+            "d/noext",
+            "d/b1.noext"
+          ]
+        ]
+      },
+      "actual": {
+        "return": null,
+        "rename_calls": [
+          [
+            "d/a.tar.gz",
+            "d/b0.gz"
+          ],
+          [
+            "d/noext",
+            "d/b1.noext"
+          ]
+        ]
+      }
+    }
+  ]
+}
