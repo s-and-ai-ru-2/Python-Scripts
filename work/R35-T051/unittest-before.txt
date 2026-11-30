@@ -1,0 +1,42 @@
+test_ordinary_default_script_execution (FontArt_test.TestFontArtContract)
+Ordinary script run ('Dhanush N', font='slant') emits expected output and system calls. ... ok
+test_repeated_script_execution_isolation (FontArt_test.TestFontArtContract)
+Running FontArt.py twice as __main__ gives identical output and system calls. ... ok
+test_repeated_value_and_whitespace_boundary (FontArt_test.TestFontArtContract)
+Repeated character input ('AAA'), whitespace (' '), and repeated calls stay isolated. ... FAIL
+test_smallest_nonempty_input (FontArt_test.TestFontArtContract)
+Smallest non-empty input ('A') produces '<slant:A>' and exact console commands. ... FAIL
+test_smallest_valid_empty_input (FontArt_test.TestFontArtContract)
+Smallest supported string input ('') returns '' and still emits exact side effects. ... FAIL
+
+======================================================================
+FAIL: test_repeated_value_and_whitespace_boundary (FontArt_test.TestFontArtContract)
+Repeated character input ('AAA'), whitespace (' '), and repeated calls stay isolated.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/garvitjain/.gemini/antigravity/scratch/Python-Scripts/Font Art/FontArt_test.py", line 152, in test_repeated_value_and_whitespace_boundary
+    self.assertTrue(
+AssertionError: False is not true : render_font_art helper must exist for repeated-value contract checks
+
+======================================================================
+FAIL: test_smallest_nonempty_input (FontArt_test.TestFontArtContract)
+Smallest non-empty input ('A') produces '<slant:A>' and exact console commands.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/garvitjain/.gemini/antigravity/scratch/Python-Scripts/Font Art/FontArt_test.py", line 127, in test_smallest_nonempty_input
+    self.assertTrue(
+AssertionError: False is not true : render_font_art helper must exist to accept smallest non-empty input 'A'
+
+======================================================================
+FAIL: test_smallest_valid_empty_input (FontArt_test.TestFontArtContract)
+Smallest supported string input ('') returns '' and still emits exact side effects.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/garvitjain/.gemini/antigravity/scratch/Python-Scripts/Font Art/FontArt_test.py", line 99, in test_smallest_valid_empty_input
+    self.assertTrue(
+AssertionError: False is not true : render_font_art helper must exist to accept smallest valid input ''
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=3)

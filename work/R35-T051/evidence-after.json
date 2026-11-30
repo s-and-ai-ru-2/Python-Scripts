@@ -1,0 +1,136 @@
+{
+  "task": "R35-T051",
+  "stage": "after",
+  "command": "python3 -m unittest -v FontArt_test",
+  "cwd": "Font Art",
+  "test_count": 5,
+  "exit_code": 0,
+  "python_version": "3.9.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "preconditions": {
+    "import_os": "Font Art/FontArt.py:1 (import os)",
+    "import_figlet": "Font Art/FontArt.py:2 (from pyfiglet import Figlet)",
+    "figlet_init": "Font Art/FontArt.py:3 (text = Figlet(font=\"slant\"))",
+    "clear_screen": "Font Art/FontArt.py:4 (os.system(\"cls\"))",
+    "console_size": "Font Art/FontArt.py:5 (os.system(\"mode con: cols=75 lines=30\"))",
+    "render_and_print": "Font Art/FontArt.py:6 (print(text.renderText(\"Dhanush N\")))"
+  },
+  "cases": [
+    {
+      "name": "smallest_empty_input",
+      "input": {
+        "label": "",
+        "font": "slant"
+      },
+      "expected": {
+        "returned": "",
+        "printed": [
+          ""
+        ],
+        "system_calls": [
+          "cls",
+          "mode con: cols=75 lines=30"
+        ]
+      },
+      "actual": {
+        "returned": "",
+        "printed": [
+          ""
+        ],
+        "system_calls": [
+          "cls",
+          "mode con: cols=75 lines=30"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "name": "smallest_nonempty_input",
+      "input": {
+        "label": "A",
+        "font": "slant"
+      },
+      "expected": {
+        "returned": "<slant:A>",
+        "printed": [
+          "<slant:A>"
+        ],
+        "system_calls": [
+          "cls",
+          "mode con: cols=75 lines=30"
+        ]
+      },
+      "actual": {
+        "returned": "<slant:A>",
+        "printed": [
+          "<slant:A>"
+        ],
+        "system_calls": [
+          "cls",
+          "mode con: cols=75 lines=30"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "name": "ordinary_default_input",
+      "input": {
+        "label": "Dhanush N",
+        "font": "slant"
+      },
+      "expected": {
+        "returned": "<slant:Dhanush N>",
+        "printed": [
+          "<slant:Dhanush N>"
+        ],
+        "system_calls": [
+          "cls",
+          "mode con: cols=75 lines=30"
+        ]
+      },
+      "actual": {
+        "returned": "<slant:Dhanush N>",
+        "printed": [
+          "<slant:Dhanush N>"
+        ],
+        "system_calls": [
+          "cls",
+          "mode con: cols=75 lines=30"
+        ]
+      },
+      "matched": true
+    },
+    {
+      "name": "repeated_value_boundary",
+      "input": {
+        "label": "AAA",
+        "font": "slant"
+      },
+      "expected": {
+        "returned": "<slant:AAA>",
+        "printed": [
+          "<slant:AAA>"
+        ],
+        "system_calls": [
+          "cls",
+          "mode con: cols=75 lines=30"
+        ]
+      },
+      "actual": {
+        "returned": "<slant:AAA>",
+        "printed": [
+          "<slant:AAA>"
+        ],
+        "system_calls": [
+          "cls",
+          "mode con: cols=75 lines=30"
+        ]
+      },
+      "matched": true
+    }
+  ],
+  "failure_propagation": {
+    "broken_exit_code": 1,
+    "detected": true
+  }
+}

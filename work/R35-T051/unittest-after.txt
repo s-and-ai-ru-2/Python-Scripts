@@ -1,0 +1,15 @@
+test_ordinary_default_script_execution (FontArt_test.TestFontArtContract)
+Ordinary script run ('Dhanush N', font='slant') emits expected output and system calls. ... ok
+test_repeated_script_execution_isolation (FontArt_test.TestFontArtContract)
+Running FontArt.py twice as __main__ gives identical output and system calls. ... ok
+test_repeated_value_and_whitespace_boundary (FontArt_test.TestFontArtContract)
+Repeated character input ('AAA'), whitespace (' '), and repeated calls stay isolated. ... ok
+test_smallest_nonempty_input (FontArt_test.TestFontArtContract)
+Smallest non-empty input ('A') produces '<slant:A>' and exact console commands. ... ok
+test_smallest_valid_empty_input (FontArt_test.TestFontArtContract)
+Smallest supported string input ('') returns '' and still emits exact side effects. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
