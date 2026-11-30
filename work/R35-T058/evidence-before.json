@@ -1,0 +1,100 @@
+{
+  "task": "R35-T058",
+  "stage": "before",
+  "command": "python3 -m unittest -v audio_book_test",
+  "cwd": "PDF to Audio",
+  "test_count": 5,
+  "python_version": "3.15.2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "preconditions": {
+    "import_pyttsx3": "PDF to Audio/audio_book.py:1 (import pyttsx3)",
+    "import_PyPDF2": "PDF to Audio/audio_book.py:2 (import PyPDF2)",
+    "open_book": "PDF to Audio/audio_book.py:3 (book = open('python_basics.pdf','rb'))",
+    "input_page": "PDF to Audio/audio_book.py:4 (val = input(\"Enter the page no from where you want to start: \"))",
+    "failure_branch_int_cast": "PDF to Audio/audio_book.py:5 (val_converted = int(val) raises ValueError)",
+    "start_page_offset": "PDF to Audio/audio_book.py:6 (start_page = val_converted-1)",
+    "pdf_reader": "PDF to Audio/audio_book.py:7 (pdfReader = PyPDF2.PdfFileReader(book))",
+    "num_pages": "PDF to Audio/audio_book.py:8 (page = pdfReader.numPages)",
+    "absent_result_loop": "PDF to Audio/audio_book.py:11 (for num in range(start_page,page): empty when start_page >= page)"
+  },
+  "cases": [
+    {
+      "name": "smallest_valid_input_one_page",
+      "input": {
+        "page_input": "1",
+        "num_pages": 1
+      },
+      "expected": {
+        "spoken_count": 1,
+        "spoken_history": [
+          "Page 1"
+        ],
+        "exception": null
+      },
+      "actual": {
+        "spoken_count": 1,
+        "spoken_history": [
+          "Page 1"
+        ],
+        "exception": null
+      }
+    },
+    {
+      "name": "ordinary_input_multi_page",
+      "input": {
+        "page_input": "2",
+        "num_pages": 3
+      },
+      "expected": {
+        "spoken_count": 2,
+        "spoken_history": [
+          "Page 2",
+          "Page 2"
+        ],
+        "exception": null
+      },
+      "actual": {
+        "spoken_count": 2,
+        "spoken_history": [
+          "Page 2",
+          "Page 2"
+        ],
+        "exception": null
+      }
+    },
+    {
+      "name": "failure_branch_value_error",
+      "input": {
+        "page_input": "invalid_number",
+        "num_pages": 3
+      },
+      "expected": {
+        "spoken_count": 0,
+        "spoken_history": [],
+        "exception": "ValueError"
+      },
+      "actual": {
+        "spoken_count": 0,
+        "spoken_history": [],
+        "exception": "ValueError"
+      }
+    },
+    {
+      "name": "absent_result_empty_page_range",
+      "input": {
+        "page_input": "5",
+        "num_pages": 3
+      },
+      "expected": {
+        "spoken_count": 0,
+        "spoken_history": [],
+        "exception": null
+      },
+      "actual": {
+        "spoken_count": 0,
+        "spoken_history": [],
+        "exception": null
+      }
+    }
+  ]
+}

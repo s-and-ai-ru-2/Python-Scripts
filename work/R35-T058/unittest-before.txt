@@ -1,0 +1,15 @@
+test_absent_result_empty_page_range (audio_book_test.TestAudioBookFailureBehavior.test_absent_result_empty_page_range)
+Requesting page '5' on 3-page PDF produces an empty range with zero pages spoken. ... ok
+test_failure_behavior_invalid_page_raises_value_error (audio_book_test.TestAudioBookFailureBehavior.test_failure_behavior_invalid_page_raises_value_error)
+Non-numeric input 'not_a_number' triggers ValueError at line 5 without speaking audio. ... ok
+test_module_execution_with_numeric_string (audio_book_test.TestAudioBookFailureBehavior.test_module_execution_with_numeric_string)
+Module execution produces expected stdout page count. ... ok
+test_ordinary_valid_input (audio_book_test.TestAudioBookFailureBehavior.test_ordinary_valid_input)
+Ordinary input (page '2' on 3-page PDF) reads and speaks remaining 2 pages. ... ok
+test_smallest_valid_input (audio_book_test.TestAudioBookFailureBehavior.test_smallest_valid_input)
+Smallest valid input (page '1' on 1-page PDF) reads and speaks exactly 1 page. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+OK
