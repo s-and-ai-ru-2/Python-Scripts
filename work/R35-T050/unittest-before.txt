@@ -1,0 +1,13 @@
+test_module_anchors_preserved (virtual_paint_app_test.TestGetTool.test_module_anchors_preserved)
+Module anchors ml, max_x, max_y, prevx, prevy match expected constants. ... ok
+test_ordinary_input_and_fresh_repeatability (virtual_paint_app_test.TestGetTool.test_ordinary_input_and_fresh_repeatability)
+Ordinary coordinate x=275 returns 'draw' identically across fresh repeated calls. ... ok
+test_smallest_valid_inputs (virtual_paint_app_test.TestGetTool.test_smallest_valid_inputs)
+Smallest non-negative input (0) and smallest toolbar input (151) select 'line'. ... ok
+test_strict_less_than_boundaries (virtual_paint_app_test.TestGetTool.test_strict_less_than_boundaries)
+Protected strict '<' thresholds transition at 200, 250, 300, and 350. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

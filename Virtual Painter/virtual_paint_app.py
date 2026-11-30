@@ -15,6 +15,16 @@ prevx, prevy = 0,0
 
 #get tools function
 def getTool(x):
+	"""Return the paint tool name for the toolbar x-coordinate.
+
+	Protected condition (line 18): strict ``<`` comparisons at offsets 50, 100,
+	150, and 200 above ``ml`` divide the toolbar into five exclusive zones.
+	Changing any comparison to ``<=`` shifts its boundary by one pixel and can
+	be detected by a regression test at the boundary value itself.
+
+	Source fixture anchors (line 7): ``ml = 150``, so boundaries are at x = 200,
+	250, 300, and 350.
+	"""
 	if x < 50 + ml:
 		return "line"
 

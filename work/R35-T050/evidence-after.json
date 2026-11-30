@@ -1,0 +1,106 @@
+{
+  "task": "R35-T050",
+  "stage": "after",
+  "command": "python3 -m unittest -v virtual_paint_app_test",
+  "cwd": "Virtual Painter",
+  "test_count": 4,
+  "python_version": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "preconditions": {
+    "ml_offset": "Virtual Painter/virtual_paint_app.py:7 (ml = 150)",
+    "toolbar_bounds": "Virtual Painter/virtual_paint_app.py:8 (max_x, max_y = 250+ml, 50)",
+    "prev_coords": "Virtual Painter/virtual_paint_app.py:14 (prevx, prevy = 0,0)",
+    "getTool_signature": "Virtual Painter/virtual_paint_app.py:17 (def getTool(x))",
+    "line_threshold": "Virtual Painter/virtual_paint_app.py:18 (if x < 50 + ml:)",
+    "rectangle_threshold": "Virtual Painter/virtual_paint_app.py:21 (elif x<100 + ml:)",
+    "draw_threshold": "Virtual Painter/virtual_paint_app.py:24 (elif x < 150 + ml:)",
+    "circle_threshold": "Virtual Painter/virtual_paint_app.py:27 (elif x<200 + ml:)",
+    "erase_fallback": "Virtual Painter/virtual_paint_app.py:30-31 (else: return 'erase')"
+  },
+  "fixtures": [
+    {
+      "name": "smallest_nonnegative",
+      "input": 0,
+      "expected": "line",
+      "actual": "line"
+    },
+    {
+      "name": "smallest_toolbar",
+      "input": 151,
+      "expected": "line",
+      "actual": "line"
+    },
+    {
+      "name": "ordinary_draw",
+      "input": 275,
+      "expected": "draw",
+      "actual": "draw"
+    },
+    {
+      "name": "boundary_200",
+      "input": 200,
+      "expected": "rectangle",
+      "actual": "rectangle"
+    },
+    {
+      "name": "boundary_250",
+      "input": 250,
+      "expected": "draw",
+      "actual": "draw"
+    },
+    {
+      "name": "boundary_300",
+      "input": 300,
+      "expected": "circle",
+      "actual": "circle"
+    },
+    {
+      "name": "boundary_350",
+      "input": 350,
+      "expected": "erase",
+      "actual": "erase"
+    }
+  ],
+  "mutants": [
+    {
+      "name": "line_boundary_le",
+      "description": "Change strict '<' to '<=' on line threshold (50 + ml = 200)",
+      "minimal_distinguishing_input": 200,
+      "expected_original": "rectangle",
+      "actual_mutant": "line",
+      "unittest_returncode": 1,
+      "detected": true,
+      "failure_excerpt": "FAILED (failures=1)"
+    },
+    {
+      "name": "rectangle_boundary_le",
+      "description": "Change strict '<' to '<=' on rectangle threshold (100 + ml = 250)",
+      "minimal_distinguishing_input": 250,
+      "expected_original": "draw",
+      "actual_mutant": "rectangle",
+      "unittest_returncode": 1,
+      "detected": true,
+      "failure_excerpt": "FAILED (failures=1)"
+    },
+    {
+      "name": "draw_boundary_le",
+      "description": "Change strict '<' to '<=' on draw threshold (150 + ml = 300)",
+      "minimal_distinguishing_input": 300,
+      "expected_original": "circle",
+      "actual_mutant": "draw",
+      "unittest_returncode": 1,
+      "detected": true,
+      "failure_excerpt": "FAILED (failures=1)"
+    },
+    {
+      "name": "circle_boundary_le",
+      "description": "Change strict '<' to '<=' on circle threshold (200 + ml = 350)",
+      "minimal_distinguishing_input": 350,
+      "expected_original": "erase",
+      "actual_mutant": "circle",
+      "unittest_returncode": 1,
+      "detected": true,
+      "failure_excerpt": "FAILED (failures=1)"
+    }
+  ]
+}
