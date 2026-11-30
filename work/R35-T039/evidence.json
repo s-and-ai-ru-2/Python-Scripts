@@ -1,0 +1,63 @@
+{
+  "command": "/Library/Developer/CommandLineTools/usr/bin/python3 -B -I -m unittest discover -v -s /Users/saksham/Python-Scripts-T039/Rock Paper Scissor 2 -p test_get_user_choice.py",
+  "exit_code": 0,
+  "tests_run": 9,
+  "input_size_variable": "k = number of invalid entries before the first valid one",
+  "claim_worst_case": "O(k): k+1 input() calls and k+1 membership tests (<=5 comparisons each)",
+  "observation": "counts equal k+1 exactly for each measured k; timings are informational only",
+  "tool_versions": {
+    "python": "3.9.6",
+    "platform": "macOS-27.2-arm64-arm-64bit"
+  },
+  "precondition_source_lines": {
+    "choices list (valid-input domain)": "rps.py:3",
+    "first prompt + .lower()": "rps.py:12",
+    "loop test `not in choices`": "rps.py:13",
+    "re-prompt + .lower()": "rps.py:14",
+    "return": "rps.py:15"
+  },
+  "experiment": [
+    {
+      "k_invalid_entries": 10,
+      "repetitions": 5,
+      "seed_base": 39100,
+      "input_calls": 11,
+      "expected_input_calls": 11,
+      "membership_tests": 11,
+      "expected_membership_tests": 11,
+      "time_ns_median": 1417,
+      "time_ns_min": 1291,
+      "time_ns_max": 2166,
+      "all_results_correct": true,
+      "pass": true
+    },
+    {
+      "k_invalid_entries": 100,
+      "repetitions": 5,
+      "seed_base": 40000,
+      "input_calls": 101,
+      "expected_input_calls": 101,
+      "membership_tests": 101,
+      "expected_membership_tests": 101,
+      "time_ns_median": 10000,
+      "time_ns_min": 9917,
+      "time_ns_max": 10709,
+      "all_results_correct": true,
+      "pass": true
+    },
+    {
+      "k_invalid_entries": 1000,
+      "repetitions": 5,
+      "seed_base": 49000,
+      "input_calls": 1001,
+      "expected_input_calls": 1001,
+      "membership_tests": 1001,
+      "expected_membership_tests": 1001,
+      "time_ns_median": 89584,
+      "time_ns_min": 88833,
+      "time_ns_max": 96833,
+      "all_results_correct": true,
+      "pass": true
+    }
+  ]
+}

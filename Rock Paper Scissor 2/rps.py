@@ -2,6 +2,12 @@ import random
 
 choices = ["rock", "paper", "scissors", "lizard", "spock"]
 
+# Complexity: let k be the number of INVALID entries typed before the first valid one.
+# get_user_choice makes k+1 input() calls and k+1 membership tests against the fixed
+# 5-entry list `choices` (at most 5 comparisons each), so it does O(k) work in the
+# worst case; k is unbounded because the user may retry forever. Observed with mocked
+# input: exactly k+1 calls and k+1 tests for k = 10, 100 and 1000. Wall-clock time is
+# dominated by input()/I-O and is not part of the contract.
 def get_user_choice():
     user_choice = input("Enter your choice (rock, paper, scissors, lizard, spock): ").lower()
     while user_choice not in choices:
