@@ -1,0 +1,13 @@
+test_idempotence_and_fresh_equivalent_state_isolation (expense_test.TestExpenseListAllReference)
+Calling list_all_expenses twice and across fresh equivalent DBs yields identical rows. ... ok
+test_smallest_and_ordinary_literal_fixtures (expense_test.TestExpenseListAllReference)
+Verify smallest empty input and ordinary literal input against precomputed expected output. ... ok
+test_source_fixture_anchors (expense_test.TestExpenseListAllReference)
+Source anchors lbl_font=('Georgia', 13) (line 159) and btn_font=('Gill Sans MT', 13) (line 161). ... ok
+test_twenty_four_small_valid_inputs_against_oracle (expense_test.TestExpenseListAllReference)
+Compare all 24 enumerated small valid scenarios against independent oracle. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+OK

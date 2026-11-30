@@ -7,6 +7,18 @@ import tkinter.ttk as ttk
 
 # Functions
 def list_all_expenses():
+  """Reload the Treeview ``table`` from ``ExpenseTracker`` in SQLite row order.
+
+  Contract:
+  - Output type/mutation: returns ``None``; clears every existing item in
+    ``table`` via ``table.delete(*table.get_children())``, then inserts each
+    row returned by ``SELECT * FROM ExpenseTracker`` in insertion/ID order
+    without mutating the database table.
+  - Representative result: if ``table`` holds a stale row and
+    ``ExpenseTracker`` contains ``[(1, '2026-01-15', 'Alice', 'Coffee', 4.5, 'Cash')]``,
+    calling ``list_all_expenses()`` leaves ``table`` with exactly that single
+    6-tuple row and returns ``None``.
+  """
   global connector, table
 
   table.delete(*table.get_children())

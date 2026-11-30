@@ -1,0 +1,1134 @@
+{
+  "task": "R35-T053",
+  "stage": "after",
+  "command": "python3 -m unittest -v expense_test",
+  "cwd": "Expense Tracker",
+  "test_count": 4,
+  "scenario_count": 24,
+  "exit_code": 0,
+  "python_version": "3.9.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "preconditions": {
+    "list_all_expenses_def": "Expense Tracker/expense.py:9 (def list_all_expenses():)",
+    "table_clear": "Expense Tracker/expense.py:12 (table.delete(*table.get_children()))",
+    "select_all_query": "Expense Tracker/expense.py:14-15 (connector.execute('SELECT * FROM ExpenseTracker').fetchall())",
+    "table_insert": "Expense Tracker/expense.py:17-18 (for values in data: table.insert('', END, values=values))",
+    "sqlite_connect": "Expense Tracker/expense.py:146 (connector = sqlite3.connect('Expense Tracker.db'))",
+    "table_schema": "Expense Tracker/expense.py:150 (CREATE TABLE IF NOT EXISTS ExpenseTracker ...)",
+    "lbl_font_anchor": "Expense Tracker/expense.py:159 (lbl_font = ('Georgia', 13))",
+    "btn_font_anchor": "Expense Tracker/expense.py:161 (btn_font = ('Gill Sans MT', 13))"
+  },
+  "scenarios": [
+    {
+      "name": "01_smallest_empty_clean_table",
+      "ops": [],
+      "initial_table": [],
+      "expected": [],
+      "actual": [],
+      "matched": true
+    },
+    {
+      "name": "02_empty_clears_one_stale_row",
+      "ops": [],
+      "initial_table": [
+        [
+          99,
+          "2025-12-31",
+          "Stale",
+          "Old",
+          1.0,
+          "Cash"
+        ]
+      ],
+      "expected": [],
+      "actual": [],
+      "matched": true
+    },
+    {
+      "name": "03_empty_clears_multiple_stale_rows",
+      "ops": [],
+      "initial_table": [
+        [
+          10,
+          "2025-01-01",
+          "S1",
+          "D1",
+          2.0,
+          "Cash"
+        ],
+        [
+          11,
+          "2025-01-02",
+          "S2",
+          "D2",
+          3.0,
+          "Paytm"
+        ]
+      ],
+      "expected": [],
+      "actual": [],
+      "matched": true
+    },
+    {
+      "name": "04_smallest_single_row_zero_amount",
+      "ops": [
+        [
+          "insert",
+          "2026-01-01",
+          "A",
+          "X",
+          0.0,
+          "Cash"
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-01-01",
+          "A",
+          "X",
+          0.0,
+          "Cash"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-01-01",
+          "A",
+          "X",
+          0.0,
+          "Cash"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "05_ordinary_single_row",
+      "ops": [
+        [
+          "insert",
+          "2026-01-15",
+          "Alice",
+          "Coffee",
+          4.5,
+          "Cash"
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-01-15",
+          "Alice",
+          "Coffee",
+          4.5,
+          "Cash"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-01-15",
+          "Alice",
+          "Coffee",
+          4.5,
+          "Cash"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "06_ordinary_replaces_stale_table",
+      "ops": [
+        [
+          "insert",
+          "2026-01-15",
+          "Alice",
+          "Coffee",
+          4.5,
+          "Cash"
+        ]
+      ],
+      "initial_table": [
+        [
+          50,
+          "2025-01-01",
+          "Old",
+          "Stale",
+          9.9,
+          "Cheque"
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          "2026-01-15",
+          "Alice",
+          "Coffee",
+          4.5,
+          "Cash"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-01-15",
+          "Alice",
+          "Coffee",
+          4.5,
+          "Cash"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "07_two_rows_ordering_preserved",
+      "ops": [
+        [
+          "insert",
+          "2026-01-10",
+          "Bob",
+          "Lunch",
+          12.25,
+          "Credit Card"
+        ],
+        [
+          "insert",
+          "2026-01-05",
+          "Cara",
+          "Book",
+          15.0,
+          "Debit Card"
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-01-10",
+          "Bob",
+          "Lunch",
+          12.25,
+          "Credit Card"
+        ],
+        [
+          2,
+          "2026-01-05",
+          "Cara",
+          "Book",
+          15.0,
+          "Debit Card"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-01-10",
+          "Bob",
+          "Lunch",
+          12.25,
+          "Credit Card"
+        ],
+        [
+          2,
+          "2026-01-05",
+          "Cara",
+          "Book",
+          15.0,
+          "Debit Card"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "08_three_rows_mixed_modes",
+      "ops": [
+        [
+          "insert",
+          "2026-02-01",
+          "Shop",
+          "Milk",
+          2.75,
+          "Cash"
+        ],
+        [
+          "insert",
+          "2026-02-02",
+          "Metro",
+          "Ticket",
+          1.5,
+          "Google Pay"
+        ],
+        [
+          "insert",
+          "2026-02-03",
+          "Cafe",
+          "Tea",
+          3.0,
+          "Razorpay"
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-02-01",
+          "Shop",
+          "Milk",
+          2.75,
+          "Cash"
+        ],
+        [
+          2,
+          "2026-02-02",
+          "Metro",
+          "Ticket",
+          1.5,
+          "Google Pay"
+        ],
+        [
+          3,
+          "2026-02-03",
+          "Cafe",
+          "Tea",
+          3.0,
+          "Razorpay"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-02-01",
+          "Shop",
+          "Milk",
+          2.75,
+          "Cash"
+        ],
+        [
+          2,
+          "2026-02-02",
+          "Metro",
+          "Ticket",
+          1.5,
+          "Google Pay"
+        ],
+        [
+          3,
+          "2026-02-03",
+          "Cafe",
+          "Tea",
+          3.0,
+          "Razorpay"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "09_delete_middle_non_contiguous_ids",
+      "ops": [
+        [
+          "insert",
+          "2026-02-01",
+          "P1",
+          "D1",
+          10.0,
+          "Cash"
+        ],
+        [
+          "insert",
+          "2026-02-02",
+          "P2",
+          "D2",
+          20.0,
+          "Paytm"
+        ],
+        [
+          "insert",
+          "2026-02-03",
+          "P3",
+          "D3",
+          30.0,
+          "Cheque"
+        ],
+        [
+          "delete_id",
+          2
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-02-01",
+          "P1",
+          "D1",
+          10.0,
+          "Cash"
+        ],
+        [
+          3,
+          "2026-02-03",
+          "P3",
+          "D3",
+          30.0,
+          "Cheque"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-02-01",
+          "P1",
+          "D1",
+          10.0,
+          "Cash"
+        ],
+        [
+          3,
+          "2026-02-03",
+          "P3",
+          "D3",
+          30.0,
+          "Cheque"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "10_delete_first_id",
+      "ops": [
+        [
+          "insert",
+          "2026-03-01",
+          "P1",
+          "D1",
+          5.0,
+          "Cash"
+        ],
+        [
+          "insert",
+          "2026-03-02",
+          "P2",
+          "D2",
+          6.0,
+          "Cash"
+        ],
+        [
+          "delete_id",
+          1
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          2,
+          "2026-03-02",
+          "P2",
+          "D2",
+          6.0,
+          "Cash"
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          "2026-03-02",
+          "P2",
+          "D2",
+          6.0,
+          "Cash"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "11_delete_last_id",
+      "ops": [
+        [
+          "insert",
+          "2026-03-01",
+          "P1",
+          "D1",
+          5.0,
+          "Cash"
+        ],
+        [
+          "insert",
+          "2026-03-02",
+          "P2",
+          "D2",
+          6.0,
+          "Cash"
+        ],
+        [
+          "delete_id",
+          2
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-03-01",
+          "P1",
+          "D1",
+          5.0,
+          "Cash"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-03-01",
+          "P1",
+          "D1",
+          5.0,
+          "Cash"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "12_delete_all_then_insert_keeps_autoincrement",
+      "ops": [
+        [
+          "insert",
+          "2026-03-01",
+          "P1",
+          "D1",
+          5.0,
+          "Cash"
+        ],
+        [
+          "insert",
+          "2026-03-02",
+          "P2",
+          "D2",
+          6.0,
+          "Cash"
+        ],
+        [
+          "delete_all"
+        ],
+        [
+          "insert",
+          "2026-03-03",
+          "P3",
+          "D3",
+          7.5,
+          "Google Pay"
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          3,
+          "2026-03-03",
+          "P3",
+          "D3",
+          7.5,
+          "Google Pay"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "2026-03-03",
+          "P3",
+          "D3",
+          7.5,
+          "Google Pay"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "13_duplicate_payload_distinct_ids",
+      "ops": [
+        [
+          "insert",
+          "2026-04-01",
+          "Cafe",
+          "Espresso",
+          3.25,
+          "Cash"
+        ],
+        [
+          "insert",
+          "2026-04-01",
+          "Cafe",
+          "Espresso",
+          3.25,
+          "Cash"
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-04-01",
+          "Cafe",
+          "Espresso",
+          3.25,
+          "Cash"
+        ],
+        [
+          2,
+          "2026-04-01",
+          "Cafe",
+          "Espresso",
+          3.25,
+          "Cash"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-04-01",
+          "Cafe",
+          "Espresso",
+          3.25,
+          "Cash"
+        ],
+        [
+          2,
+          "2026-04-01",
+          "Cafe",
+          "Espresso",
+          3.25,
+          "Cash"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "14_fractional_cent_amount",
+      "ops": [
+        [
+          "insert",
+          "2026-04-02",
+          "Store",
+          "Pin",
+          0.01,
+          "Debit Card"
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-04-02",
+          "Store",
+          "Pin",
+          0.01,
+          "Debit Card"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-04-02",
+          "Store",
+          "Pin",
+          0.01,
+          "Debit Card"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "15_large_amount",
+      "ops": [
+        [
+          "insert",
+          "2026-04-03",
+          "Landlord",
+          "Rent",
+          12345.67,
+          "Cheque"
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-04-03",
+          "Landlord",
+          "Rent",
+          12345.67,
+          "Cheque"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-04-03",
+          "Landlord",
+          "Rent",
+          12345.67,
+          "Cheque"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "16_punctuation_and_spaces",
+      "ops": [
+        [
+          "insert",
+          "2026-04-04",
+          "O'Neil & Co.",
+          "Snack, coffee + tip",
+          8.4,
+          "Credit Card"
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-04-04",
+          "O'Neil & Co.",
+          "Snack, coffee + tip",
+          8.4,
+          "Credit Card"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-04-04",
+          "O'Neil & Co.",
+          "Snack, coffee + tip",
+          8.4,
+          "Credit Card"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "17_unicode_description",
+      "ops": [
+        [
+          "insert",
+          "2026-04-05",
+          "Bakery",
+          "Croissant \u20ac5",
+          5.0,
+          "Cash"
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-04-05",
+          "Bakery",
+          "Croissant \u20ac5",
+          5.0,
+          "Cash"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-04-05",
+          "Bakery",
+          "Croissant \u20ac5",
+          5.0,
+          "Cash"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "18_four_rows_reverse_dates",
+      "ops": [
+        [
+          "insert",
+          "2026-05-04",
+          "D",
+          "Four",
+          4.0,
+          "Cash"
+        ],
+        [
+          "insert",
+          "2026-05-03",
+          "C",
+          "Three",
+          3.0,
+          "Paytm"
+        ],
+        [
+          "insert",
+          "2026-05-02",
+          "B",
+          "Two",
+          2.0,
+          "Google Pay"
+        ],
+        [
+          "insert",
+          "2026-05-01",
+          "A",
+          "One",
+          1.0,
+          "Razorpay"
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-05-04",
+          "D",
+          "Four",
+          4.0,
+          "Cash"
+        ],
+        [
+          2,
+          "2026-05-03",
+          "C",
+          "Three",
+          3.0,
+          "Paytm"
+        ],
+        [
+          3,
+          "2026-05-02",
+          "B",
+          "Two",
+          2.0,
+          "Google Pay"
+        ],
+        [
+          4,
+          "2026-05-01",
+          "A",
+          "One",
+          1.0,
+          "Razorpay"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-05-04",
+          "D",
+          "Four",
+          4.0,
+          "Cash"
+        ],
+        [
+          2,
+          "2026-05-03",
+          "C",
+          "Three",
+          3.0,
+          "Paytm"
+        ],
+        [
+          3,
+          "2026-05-02",
+          "B",
+          "Two",
+          2.0,
+          "Google Pay"
+        ],
+        [
+          4,
+          "2026-05-01",
+          "A",
+          "One",
+          1.0,
+          "Razorpay"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "19_delete_nonexistent_id_noop",
+      "ops": [
+        [
+          "insert",
+          "2026-05-10",
+          "Ana",
+          "Pen",
+          1.25,
+          "Cash"
+        ],
+        [
+          "delete_id",
+          999
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-05-10",
+          "Ana",
+          "Pen",
+          1.25,
+          "Cash"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-05-10",
+          "Ana",
+          "Pen",
+          1.25,
+          "Cash"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "20_five_rows_with_two_deletions",
+      "ops": [
+        [
+          "insert",
+          "2026-06-01",
+          "U1",
+          "Item1",
+          1.0,
+          "Cash"
+        ],
+        [
+          "insert",
+          "2026-06-02",
+          "U2",
+          "Item2",
+          2.0,
+          "Cheque"
+        ],
+        [
+          "insert",
+          "2026-06-03",
+          "U3",
+          "Item3",
+          3.0,
+          "Credit Card"
+        ],
+        [
+          "insert",
+          "2026-06-04",
+          "U4",
+          "Item4",
+          4.0,
+          "Debit Card"
+        ],
+        [
+          "insert",
+          "2026-06-05",
+          "U5",
+          "Item5",
+          5.0,
+          "Paytm"
+        ],
+        [
+          "delete_id",
+          2
+        ],
+        [
+          "delete_id",
+          4
+        ]
+      ],
+      "initial_table": [
+        [
+          1,
+          "2020-01-01",
+          "Old",
+          "Stale",
+          99.0,
+          "Cash"
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          "2026-06-01",
+          "U1",
+          "Item1",
+          1.0,
+          "Cash"
+        ],
+        [
+          3,
+          "2026-06-03",
+          "U3",
+          "Item3",
+          3.0,
+          "Credit Card"
+        ],
+        [
+          5,
+          "2026-06-05",
+          "U5",
+          "Item5",
+          5.0,
+          "Paytm"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-06-01",
+          "U1",
+          "Item1",
+          1.0,
+          "Cash"
+        ],
+        [
+          3,
+          "2026-06-03",
+          "U3",
+          "Item3",
+          3.0,
+          "Credit Card"
+        ],
+        [
+          5,
+          "2026-06-05",
+          "U5",
+          "Item5",
+          5.0,
+          "Paytm"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "21_all_deleted_individually",
+      "ops": [
+        [
+          "insert",
+          "2026-07-01",
+          "U1",
+          "Item1",
+          10.0,
+          "Cash"
+        ],
+        [
+          "delete_id",
+          1
+        ]
+      ],
+      "initial_table": [
+        [
+          1,
+          "2026-07-01",
+          "U1",
+          "Item1",
+          10.0,
+          "Cash"
+        ]
+      ],
+      "expected": [],
+      "actual": [],
+      "matched": true
+    },
+    {
+      "name": "22_integer_amount_stored_as_float",
+      "ops": [
+        [
+          "insert",
+          "2026-07-02",
+          "Bus",
+          "Pass",
+          40,
+          "Cash"
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-07-02",
+          "Bus",
+          "Pass",
+          40.0,
+          "Cash"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-07-02",
+          "Bus",
+          "Pass",
+          40.0,
+          "Cash"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "23_single_char_fields",
+      "ops": [
+        [
+          "insert",
+          "2026-07-03",
+          "Z",
+          "Y",
+          1.0,
+          "X"
+        ]
+      ],
+      "initial_table": [],
+      "expected": [
+        [
+          1,
+          "2026-07-03",
+          "Z",
+          "Y",
+          1.0,
+          "X"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "2026-07-03",
+          "Z",
+          "Y",
+          1.0,
+          "X"
+        ]
+      ],
+      "matched": true
+    },
+    {
+      "name": "24_delete_all_empty_db",
+      "ops": [
+        [
+          "delete_all"
+        ]
+      ],
+      "initial_table": [
+        [
+          7,
+          "2026-01-01",
+          "Stale",
+          "Row",
+          2.5,
+          "Cash"
+        ]
+      ],
+      "expected": [],
+      "actual": [],
+      "matched": true
+    }
+  ],
+  "failure_propagation": {
+    "broken_exit_code": 1,
+    "detected": true
+  }
+}
